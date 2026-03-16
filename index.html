@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TumblrCuller</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- SETTINGS VIEW -->
+  <div id="settings-view" class="hidden">
+    <div class="settings-content">
+      <h2>Settings</h2>
+
+      <div class="setting-group">
+        <label>Tumblr API Key</label>
+        <div class="setting-row">
+          <input id="api-key-input" type="password" placeholder="Your OAuth Consumer Key" />
+          <button id="save-api-key">Save</button>
+        </div>
+        <small>Get your key at <a href="#" id="tumblr-link">tumblr.com/oauth/apps</a></small>
+      </div>
+
+      <div class="setting-group">
+        <label>Save Directory</label>
+        <div class="setting-row">
+          <span id="save-dir-display">Not set</span>
+          <button id="pick-save-dir">Choose Folder</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label>Blogs</label>
+        <div class="setting-row">
+          <input id="blog-name-input" type="text" placeholder="blogname" />
+          <button id="add-blog-btn">Add</button>
+          <button id="fetch-all-btn">Fetch All</button>
+        </div>
+        <table id="blog-table">
+          <thead>
+            <tr>
+              <th>Blog</th>
+              <th>Posts</th>
+              <th>Unseen</th>
+              <th>Kept</th>
+              <th>Rejected</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="blog-list"></tbody>
+        </table>
+      </div>
+
+      <button id="back-to-cull" class="primary-btn">Back to Cull</button>
+    </div>
+  </div>
+
+  <!-- CULL VIEW -->
+  <div id="cull-view">
+    <div id="status-bar">
+      <span id="stats-display">Loading...</span>
+    </div>
+
+    <div id="image-grid"></div>
+
+    <div id="empty-state" class="hidden">
+      <p>No unseen images. Go to Settings to add blogs and fetch images.</p>
+      <button id="empty-settings-btn" class="primary-btn">Open Settings</button>
+    </div>
+
+    <div id="action-bar">
+      <span id="selected-count">0 selected</span>
+      <button id="save-next-btn" class="primary-btn">Save & Next Batch</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS BUTTON -->
+  <button id="settings-btn">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.43-2.5c.04.33.07.66.07 1s-.03.67-.07 1l2.11 1.65a.5.5 0 0 1.11.64l-2 3.46a.5.5 0 0 1-.61.22l-2.49-1a7.05 7.05 0 0 1-1.73 1l-.38 2.65a.5.5 0 0 1-.5.42h-4a.5.5 0 0 1-.5-.42l-.38-2.65a7.05 7.05 0 0 1-1.73-1l-2.49 1a.5.5 0 0 1-.61-.22l-2-3.46a.5.5 0 0 1 .11-.64L4.57 14c-.04-.33-.07-.66-.07-1s.03-.67.07-1L2.46 10.35a.5.5 0 0 1-.11-.64l2-3.46a.5.5 0 0 1 .61-.22l2.49 1a7.05 7.05 0 0 1 1.73-1l.38-2.65a.5.5 0 0 1 .5-.42h4a.5.5 0 0 1 .5.42l.38 2.65a7.05 7.05 0 0 1 1.73 1l2.49-1a.5.5 0 0 1 .61.22l2 3.46a.5.5 0 0 1-.11.64L19.43 12z"/>
+    </svg>
+  </button>
+
+  <!-- DOWNLOAD PROGRESS OVERLAY -->
+  <div id="download-overlay" class="hidden">
+    <div class="overlay-box">
+      <h3>Downloading kept images...</h3>
+      <progress id="download-progress" value="0" max="100"></progress>
+      <div id="download-status"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

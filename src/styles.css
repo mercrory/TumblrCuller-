@@ -1,0 +1,326 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ─── Settings Button ─── */
+#settings-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+#settings-btn:hover { opacity: 1; }
+#settings-btn svg { width: 20px; height: 20px; }
+
+/* ─── Settings View ─── */
+#settings-view {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #1a1a2e;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.settings-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.settings-content h2 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.setting-group {
+  margin-bottom: 24px;
+}
+
+.setting-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #ccc;
+}
+
+.setting-group small {
+  color: #888;
+  margin-top: 4px;
+  display: block;
+}
+
+.setting-group small a {
+  color: #6ea8fe;
+}
+
+.setting-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input[type="text"],
+input[type="password"] {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6ea8fe;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: #e0e0e0;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+button:hover { background: #444; }
+
+.primary-btn {
+  background: #0f3460;
+  color: #fff;
+}
+.primary-btn:hover { background: #1a4a80; }
+
+#save-dir-display {
+  flex: 1;
+  padding: 8px;
+  color: #aaa;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Blog Table ─── */
+#blog-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+#blog-table th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #333;
+  color: #888;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+#blog-table td {
+  padding: 8px;
+  border-bottom: 1px solid #222;
+  font-size: 14px;
+}
+
+#blog-table .fetch-btn { background: #0f3460; font-size: 12px; padding: 4px 10px; }
+#blog-table .fetch-btn:hover { background: #1a4a80; }
+#blog-table .remove-btn { background: #5c1a1a; font-size: 12px; padding: 4px 10px; }
+#blog-table .remove-btn:hover { background: #7a2a2a; }
+
+/* ─── Cull View ─── */
+#cull-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#status-bar {
+  padding: 10px 16px;
+  background: #16213e;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+#image-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+}
+
+.thumb-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.thumb-container.selected {
+  border-color: #4caf50;
+}
+
+.thumb-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  pointer-events: none;
+}
+
+.thumb-container.selected .thumb-check {
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.thumb-check svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+}
+
+.thumb-container.selected .thumb-check svg {
+  opacity: 1;
+}
+
+.thumb-blog-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 6px;
+  background: rgba(0,0,0,0.7);
+  font-size: 10px;
+  color: #ccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Action Bar ─── */
+#action-bar {
+  padding: 12px 16px;
+  background: #16213e;
+  border-top: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+#selected-count {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* ─── Empty State ─── */
+#empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #888;
+}
+
+/* ─── Download Overlay ─── */
+#download-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-box {
+  background: #16213e;
+  padding: 32px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 300px;
+}
+
+.overlay-box h3 {
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.overlay-box progress {
+  width: 100%;
+  height: 8px;
+  margin-bottom: 8px;
+}
+
+#download-status {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* ─── Loading spinner ─── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #555;
+  border-top-color: #6ea8fe;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
